@@ -256,21 +256,17 @@ public class EmployeesController implements ActionListener, MouseListener, KeyLi
             
             String rol = getSafeValue(row, 6);
             if (!rol.isEmpty()) {
-                if ("auxiliar".equalsIgnoreCase(rol)) {
-                    views.cmb_rol.setSelectedItem("Vendedor / Cajero");
+                String r = rol.toLowerCase().trim();
+                if (r.contains("admin") || r.contains("gerente")) {
+                    views.cmb_rol.setSelectedItem("Administrador");
+                } else if (r.contains("compra")) {
+                    views.cmb_rol.setSelectedItem("Jefe de Compras");
+                } else if (r.contains("almacen") || r.contains("bodeg")) {
+                    views.cmb_rol.setSelectedItem("Almacenista");
+                } else if (r.contains("vendedor") || r.contains("cajero") || r.contains("auxiliar")) {
+                    views.cmb_rol.setSelectedItem("Vendedor");
                 } else {
-                    boolean found = false;
-                    for (int i = 0; i < views.cmb_rol.getItemCount(); i++) {
-                        String item = views.cmb_rol.getItemAt(i);
-                        if (item.equalsIgnoreCase(rol) || item.toLowerCase().contains(rol.toLowerCase()) || rol.toLowerCase().contains(item.toLowerCase())) {
-                            views.cmb_rol.setSelectedIndex(i);
-                            found = true;
-                            break;
-                        }
-                    }
-                    if (!found) {
-                        views.cmb_rol.setSelectedItem(rol);
-                    }
+                    views.cmb_rol.setSelectedItem(rol);
                 }
             }
 

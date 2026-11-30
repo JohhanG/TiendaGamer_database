@@ -2176,9 +2176,11 @@
                       <Font name="Tahoma" size="12" style="1"/>
                     </Property>
                     <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-                      <StringArray count="2">
+                      <StringArray count="4">
                         <StringItem index="0" value="Administrador"/>
-                        <StringItem index="1" value="Auxiliar"/>
+                        <StringItem index="1" value="Jefe de Compras"/>
+                        <StringItem index="2" value="Almacenista"/>
+                        <StringItem index="3" value="Vendedor"/>
                       </StringArray>
                     </Property>
                   </Properties>

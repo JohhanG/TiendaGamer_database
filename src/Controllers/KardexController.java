@@ -200,7 +200,7 @@ public class KardexController implements ActionListener, KeyListener {
         if (!permitido) {
             JOptionPane.showMessageDialog(
                 views,
-                "Acceso Restringido: Únicamente el Administrador General o el Almacenista / Encargado de Bodega\n" +
+                "Acceso Restringido: Únicamente el Administrador o el Almacenista\n" +
                 "están autorizados para registrar ajustes de inventario físico.",
                 "Permisos Insuficientes",
                 JOptionPane.WARNING_MESSAGE

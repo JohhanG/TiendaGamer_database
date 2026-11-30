@@ -1461,8 +1461,8 @@ public class SystemView extends javax.swing.JFrame {
         cmb_rol.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] {
             "Administrador",
             "Jefe de Compras",
-            "Almacenista / Encargado de Bodega",
-            "Vendedor / Cajero"
+            "Almacenista",
+            "Vendedor"
         }));
         cmb_rol.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
