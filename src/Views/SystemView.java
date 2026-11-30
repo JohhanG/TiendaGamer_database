@@ -195,25 +195,24 @@ public class SystemView extends javax.swing.JFrame {
                 }
             });
 
-            // 2. Precargar el resto de módulos de forma segura en el EDT
-            javax.swing.SwingUtilities.invokeLater(() -> {
-                try {
-                    categoryController.listAllCategories();
-                    if (setting.isAdmin()) {
-                        employeeController.listAllEmployees();
-                        supplierController.listAllSuppliers();
+            // 2. Precargar el resto de módulos uno a uno en el EDT para no bloquear clics del usuario
+            Runnable[] preloadTasks = new Runnable[] {
+                () -> categoryController.listAllCategories(),
+                () -> { if (setting.isAdmin()) employeeController.listAllEmployees(); },
+                () -> { if (setting.isAdmin()) supplierController.listAllSuppliers(); },
+                () -> customerController.refreshTable(),
+                () -> { if (!setting.isJefeCompras()) purchasesController.loadSuppliers(); },
+                () -> { if (!setting.isAlmacenista()) kardexController.cargarTablaKardex(); }
+            };
+            for (Runnable task : preloadTasks) {
+                javax.swing.SwingUtilities.invokeLater(() -> {
+                    try {
+                        task.run();
+                    } catch (Exception ex) {
+                        System.err.println("Aviso en precarga de módulo: " + ex.getMessage());
                     }
-                    customerController.refreshTable();
-                    if (!setting.isJefeCompras()) {
-                        purchasesController.loadSuppliers();
-                    }
-                    if (!setting.isAlmacenista()) {
-                        kardexController.cargarTablaKardex();
-                    }
-                } catch (Exception ex) {
-                    System.err.println("Aviso en precarga de módulos: " + ex.getMessage());
-                }
-            });
+                });
+            }
         });
 
         // =============================================
