@@ -2622,38 +2622,38 @@ public class SystemView extends javax.swing.JFrame {
         jPanel7.removeAll();
         jPanel7.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel7.add(jLabel24, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 25, 125, 30));
-        jPanel7.add(txt_employee_id, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 25, 150, 30));
+        jPanel7.add(jLabel24, new org.netbeans.lib.awtextra.AbsoluteConstraints(12, 25, 142, 30));
+        jPanel7.add(txt_employee_id, new org.netbeans.lib.awtextra.AbsoluteConstraints(156, 25, 138, 30));
 
-        jPanel7.add(jLabel25, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 70, 125, 30));
-        jPanel7.add(txt_employee_fullname, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 70, 150, 30));
+        jPanel7.add(jLabel25, new org.netbeans.lib.awtextra.AbsoluteConstraints(12, 70, 142, 30));
+        jPanel7.add(txt_employee_fullname, new org.netbeans.lib.awtextra.AbsoluteConstraints(156, 70, 138, 30));
 
-        jPanel7.add(jLabel26, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 115, 125, 30));
-        jPanel7.add(txt_employee_username, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 115, 150, 30));
+        jPanel7.add(jLabel26, new org.netbeans.lib.awtextra.AbsoluteConstraints(12, 115, 142, 30));
+        jPanel7.add(txt_employee_username, new org.netbeans.lib.awtextra.AbsoluteConstraints(156, 115, 138, 30));
 
-        jPanel7.add(jLabel27, new org.netbeans.lib.awtextra.AbsoluteConstraints(15, 160, 125, 30));
-        jPanel7.add(cmb_rol, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 160, 150, 30));
+        jPanel7.add(jLabel27, new org.netbeans.lib.awtextra.AbsoluteConstraints(12, 160, 142, 30));
+        jPanel7.add(cmb_rol, new org.netbeans.lib.awtextra.AbsoluteConstraints(156, 160, 138, 30));
 
-        jPanel7.add(jLabel28, new org.netbeans.lib.awtextra.AbsoluteConstraints(305, 25, 85, 30));
-        jPanel7.add(txt_employee_address, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 25, 160, 30));
+        jPanel7.add(jLabel28, new org.netbeans.lib.awtextra.AbsoluteConstraints(304, 25, 82, 30));
+        jPanel7.add(txt_employee_address, new org.netbeans.lib.awtextra.AbsoluteConstraints(388, 25, 164, 30));
 
-        jPanel7.add(jLabel29, new org.netbeans.lib.awtextra.AbsoluteConstraints(305, 70, 85, 30));
-        jPanel7.add(txt_employee_telephone, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 70, 160, 30));
+        jPanel7.add(jLabel29, new org.netbeans.lib.awtextra.AbsoluteConstraints(304, 70, 82, 30));
+        jPanel7.add(txt_employee_telephone, new org.netbeans.lib.awtextra.AbsoluteConstraints(388, 70, 164, 30));
 
-        jPanel7.add(jLabel30, new org.netbeans.lib.awtextra.AbsoluteConstraints(305, 115, 85, 30));
-        jPanel7.add(txt_employee_email, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 115, 160, 30));
+        jPanel7.add(jLabel30, new org.netbeans.lib.awtextra.AbsoluteConstraints(304, 115, 82, 30));
+        jPanel7.add(txt_employee_email, new org.netbeans.lib.awtextra.AbsoluteConstraints(388, 115, 164, 30));
 
-        jPanel7.add(jLabel31, new org.netbeans.lib.awtextra.AbsoluteConstraints(305, 160, 85, 30));
-        jPanel7.add(txt_employee_salary, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 160, 160, 30));
+        jPanel7.add(jLabel31, new org.netbeans.lib.awtextra.AbsoluteConstraints(304, 160, 82, 30));
+        jPanel7.add(txt_employee_salary, new org.netbeans.lib.awtextra.AbsoluteConstraints(388, 160, 164, 30));
 
         javax.swing.JLabel lblEmpPass = new javax.swing.JLabel("Contraseña:");
         lblEmpPass.setFont(new java.awt.Font("Tahoma", 1, 14));
-        jPanel7.add(lblEmpPass, new org.netbeans.lib.awtextra.AbsoluteConstraints(568, 25, 175, 25));
+        jPanel7.add(lblEmpPass, new org.netbeans.lib.awtextra.AbsoluteConstraints(564, 25, 182, 25));
         txt_employee_password.setToolTipText("Contraseña del empleado (si se deja vacía al crear, se asigna 123456)");
-        jPanel7.add(txt_employee_password, new org.netbeans.lib.awtextra.AbsoluteConstraints(568, 55, 175, 30));
+        jPanel7.add(txt_employee_password, new org.netbeans.lib.awtextra.AbsoluteConstraints(564, 55, 182, 30));
 
         javax.swing.JLabel lblEmpPassHint = new javax.swing.JLabel("<html><span style='color:#64748b;font-size:10px'>• Al crear vacío = <b>123456</b><br>• Al editar vacío = no cambia</span></html>");
-        jPanel7.add(lblEmpPassHint, new org.netbeans.lib.awtextra.AbsoluteConstraints(568, 92, 185, 45));
+        jPanel7.add(lblEmpPassHint, new org.netbeans.lib.awtextra.AbsoluteConstraints(564, 92, 188, 45));
 
         jPanel7.add(btn_register_employee, new org.netbeans.lib.awtextra.AbsoluteConstraints(765, 20, 155, 34));
         jPanel7.add(btn_update_employee, new org.netbeans.lib.awtextra.AbsoluteConstraints(765, 65, 155, 34));
@@ -2846,7 +2846,7 @@ public class SystemView extends javax.swing.JFrame {
         styleTable(purchases_table, genericRenderer, 55, 220, 80, 110, 110, 225, 120);
         styleTable(sales_table, genericRenderer, 55, 220, 80, 110, 110, 225, 120);
         styleTable(custormers_table, genericRenderer, 120, 220, 120, 240, 250);
-        styleTable(employees_table, genericRenderer, 110, 180, 110, 170, 190, 110, 100, 90);
+        styleTable(employees_table, genericRenderer, 95, 175, 105, 155, 110, 175, 105, 130);
         styleTable(suppliers_table, genericRenderer, 90, 180, 110, 180, 200, 110, 90);
         styleTable(categories_table, genericRenderer, 80, 450);
         styleTable(table_all_sales, genericRenderer, 100, 210, 200, 120, 160, 130);

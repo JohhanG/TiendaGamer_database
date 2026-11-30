@@ -11,6 +11,8 @@ import javax.swing.table.DefaultTableModel;
 
 public class EmployeesController implements ActionListener, MouseListener, KeyListener {
 
+    private static final java.util.Locale LOCALE_CO = new java.util.Locale("es", "CO");
+
     private Employees employee;
     private EmployeesDao employeeDao;
     private SystemView views;
@@ -31,6 +33,113 @@ public class EmployeesController implements ActionListener, MouseListener, KeyLi
         views.btn_cancel_employee.addActionListener(this);
         views.employees_table.addMouseListener(this);
         views.txt_search_employee.addKeyListener(this);
+
+        // Formateo en vivo con puntos de miles al digitar el sueldo (ej. 1200000 -> 1.200.000)
+        if (views.txt_employee_salary != null) {
+            views.txt_employee_salary.addKeyListener(new KeyAdapter() {
+                @Override
+                public void keyReleased(KeyEvent e) {
+                    if (!views.txt_employee_salary.isEditable()) return;
+                    int code = e.getKeyCode();
+                    if (code == KeyEvent.VK_LEFT || code == KeyEvent.VK_RIGHT
+                            || code == KeyEvent.VK_HOME || code == KeyEvent.VK_END
+                            || code == KeyEvent.VK_SHIFT || code == KeyEvent.VK_CONTROL) {
+                        return;
+                    }
+                    formatSalaryFieldLive();
+                }
+            });
+        }
+    }
+
+    public static String formatSalaryCurrency(double salary) {
+        return String.format(LOCALE_CO, "$ %,.2f", salary);
+    }
+
+    public static String formatSalaryInput(double salary) {
+        if (salary == Math.floor(salary)) {
+            return String.format(LOCALE_CO, "%,.0f", salary);
+        }
+        return String.format(LOCALE_CO, "%,.2f", salary);
+    }
+
+    public static double parseSalary(String raw) throws NumberFormatException {
+        if (raw == null) return 0.0;
+        String clean = raw.trim().replace("$", "").replace(" ", "");
+        if (clean.isEmpty()) return 0.0;
+
+        if (clean.contains(",")) {
+            // Formato colombiano/europeo: 1.200.000,50 -> 1200000.50
+            clean = clean.replace(".", "").replace(",", ".");
+        } else if (clean.contains(".")) {
+            int firstDot = clean.indexOf('.');
+            int lastDot = clean.lastIndexOf('.');
+            String afterLast = clean.substring(lastDot + 1);
+            // Si hay varios puntos (1.200.000) o exactamente 3 dígitos tras el punto (500.000), son miles
+            if (firstDot != lastDot || afterLast.length() == 3) {
+                clean = clean.replace(".", "");
+            }
+        }
+        return Double.parseDouble(clean);
+    }
+
+    private void formatSalaryFieldLive() {
+        String text = views.txt_employee_salary.getText();
+        if (text == null || text.trim().isEmpty()) return;
+
+        // Mantener solo dígitos y una coma decimal opcional
+        StringBuilder digitsOnly = new StringBuilder();
+        boolean hasComma = false;
+        for (int i = 0; i < text.length(); i++) {
+            char ch = text.charAt(i);
+            if (Character.isDigit(ch)) {
+                digitsOnly.append(ch);
+            } else if (ch == ',' && !hasComma) {
+                hasComma = true;
+                digitsOnly.append(',');
+            }
+        }
+
+        String raw = digitsOnly.toString();
+        if (raw.isEmpty()) {
+            views.txt_employee_salary.setText("");
+            return;
+        }
+
+        String intPart;
+        String decPart = "";
+        int commaIdx = raw.indexOf(',');
+        if (commaIdx >= 0) {
+            intPart = raw.substring(0, commaIdx);
+            decPart = raw.substring(commaIdx);
+            if (decPart.length() > 3) { // máximo 2 decimales (,XX)
+                decPart = decPart.substring(0, 3);
+            }
+        } else {
+            intPart = raw;
+        }
+
+        // Quitar ceros a la izquierda innecesarios (salvo "0")
+        while (intPart.length() > 1 && intPart.charAt(0) == '0') {
+            intPart = intPart.substring(1);
+        }
+
+        // Insertar puntos de miles en la parte entera
+        StringBuilder formatted = new StringBuilder();
+        int len = intPart.length();
+        for (int i = 0; i < len; i++) {
+            if (i > 0 && (len - i) % 3 == 0) {
+                formatted.append('.');
+            }
+            formatted.append(intPart.charAt(i));
+        }
+        formatted.append(decPart);
+
+        String result = formatted.toString();
+        if (!result.equals(text)) {
+            views.txt_employee_salary.setText(result);
+            views.txt_employee_salary.setCaretPosition(result.length());
+        }
     }
 
     public void setReportsController(ReportsController reportsController) {
@@ -84,10 +193,7 @@ public class EmployeesController implements ActionListener, MouseListener, KeyLi
 
         double salary = 0.0;
         try {
-            String salText = views.txt_employee_salary.getText().trim().replace(",", ".");
-            if (!salText.isEmpty()) {
-                salary = Double.parseDouble(salText);
-            }
+            salary = parseSalary(views.txt_employee_salary.getText());
         } catch (NumberFormatException ignored) {}
 
         employee.setId(empId);
@@ -131,10 +237,7 @@ public class EmployeesController implements ActionListener, MouseListener, KeyLi
 
         double salary = 0.0;
         try {
-            String salText = views.txt_employee_salary.getText().trim().replace(",", ".");
-            if (!salText.isEmpty()) {
-                salary = Double.parseDouble(salText);
-            }
+            salary = parseSalary(views.txt_employee_salary.getText());
         } catch (NumberFormatException ignored) {}
 
         employee.setId(Integer.parseInt(
@@ -250,7 +353,7 @@ public class EmployeesController implements ActionListener, MouseListener, KeyLi
                 emp.getTelephone() != null ? emp.getTelephone() : "",
                 emp.getEmail() != null ? emp.getEmail() : "",
                 emp.getRol() != null ? emp.getRol() : "",
-                String.format(java.util.Locale.US, "%.2f", emp.getSalary())
+                formatSalaryCurrency(emp.getSalary())
             });
         }
     }
@@ -296,10 +399,11 @@ public class EmployeesController implements ActionListener, MouseListener, KeyLi
             }
 
             String salaryStr = getSafeValue(row, 7);
-            if (salaryStr.isEmpty()) {
-                salaryStr = "0.00";
-            }
-            views.txt_employee_salary.setText(salaryStr);
+            double parsedSal = 0.0;
+            try {
+                parsedSal = parseSalary(salaryStr);
+            } catch (NumberFormatException ignored) {}
+            views.txt_employee_salary.setText(formatSalaryCurrency(parsedSal));
 
             if (views.txt_employee_password != null) {
                 views.txt_employee_password.setText("");

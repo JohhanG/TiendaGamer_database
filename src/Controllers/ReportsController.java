@@ -193,12 +193,12 @@ public class ReportsController implements MouseListener {
                 emp.getRol(),
                 emp.getTelephone(),
                 emp.getEmail(),
-                String.format("$ %,.2f", emp.getSalary())
+                EmployeesController.formatSalaryCurrency(emp.getSalary())
             });
         }
 
         if (views.lbl_total_salaries != null) {
-            views.lbl_total_salaries.setText(String.format("$ %,.2f", totalSalaries));
+            views.lbl_total_salaries.setText(EmployeesController.formatSalaryCurrency(totalSalaries));
         }
         if (views.lbl_count_salaries != null) {
             views.lbl_count_salaries.setText(list.size() + " Empleados");
@@ -275,20 +275,19 @@ public class ReportsController implements MouseListener {
                 JOptionPane.PLAIN_MESSAGE,
                 null,
                 null,
-                String.format(java.util.Locale.US, "%.2f", currentSalary)
+                EmployeesController.formatSalaryInput(currentSalary)
         );
 
         if (input == null) return; // Canceló
 
-        input = input.trim().replace("$", "").replace(" ", "").replace(",", ".");
-        if (input.isEmpty()) {
+        if (input.trim().isEmpty()) {
             JOptionPane.showMessageDialog(views, "Debes ingresar un valor numérico.", "Campo Requerido", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
         double newSalary;
         try {
-            newSalary = Double.parseDouble(input);
+            newSalary = EmployeesController.parseSalary(input);
             if (newSalary < 0) {
                 JOptionPane.showMessageDialog(views, "El sueldo no puede ser negativo.", "Valor Inválido", JOptionPane.ERROR_MESSAGE);
                 return;
