@@ -110,8 +110,10 @@ public class SystemView extends javax.swing.JFrame {
         employeeController.setReportsController(reportsController);
 
         // ==============================================================
-        // NAVEGACIÓN INSTANTÁNEA (0 ms lag) & REFRESCO ASÍNCRONO
-        // La pestaña cambia de inmediato sin congelar la interfaz gráfica
+        // NAVEGACIÓN INSTANTÁNEA & REFRESCO SEGURO EN HILO EDT (SWING)
+        // Precalienta la conexión BD en segundo plano y actualiza las tablas
+        // estrictamente en el Event Dispatch Thread para evitar
+        // ArrayIndexOutOfBoundsException al repintar JTable.
         // ==============================================================
         final java.util.concurrent.ExecutorService tabRefreshExecutor = java.util.concurrent.Executors.newSingleThreadExecutor(r -> {
             Thread t = new Thread(r, "TabAsyncRefreshThread");
@@ -132,69 +134,86 @@ public class SystemView extends javax.swing.JFrame {
             }
             lastTabRefreshTime[tabKey] = now;
 
-            // Ejecutar la actualización en segundo plano: NUNCA congela el hilo de la interfaz
+            // Asegurar conexión en segundo plano y refrescar Swing siempre en el EDT
             tabRefreshExecutor.submit(() -> {
                 try {
-                    if (selected == Controllers.SettingsControllers.TAB_PRODUCTS) {
-                        productController.refreshTable();
-                    } else if (selected == Controllers.SettingsControllers.TAB_PURCHASES) {
-                        purchasesController.loadSuppliers();
-                    } else if (selected == Controllers.SettingsControllers.TAB_CUSTOMERS) {
-                        customerController.refreshTable();
-                    } else if (selected == Controllers.SettingsControllers.TAB_EMPLOYEES && setting.isAdmin()) {
-                        employeeController.listAllEmployees();
-                    } else if (selected == Controllers.SettingsControllers.TAB_SUPPLIERS) {
-                        supplierController.listAllSuppliers();
-                    } else if (selected == Controllers.SettingsControllers.TAB_CATEGORIES) {
-                        categoryController.listAllCategories();
-                    } else if (selected == Controllers.SettingsControllers.TAB_REPORTS) {
-                        reportsController.loadSales();
-                        reportsController.loadPurchases();
-                        reportsController.loadEmployeeSalaries();
-                    } else if (selected == Controllers.SettingsControllers.TAB_KARDEX) {
-                        kardexController.cargarTablaKardex();
-                    }
-                } catch (Exception ex) {
-                    System.err.println("Aviso en actualización asíncrona de pestaña: " + ex.getMessage());
+                    new Models.ConnectionMySQL().getConnection();
+                } catch (Exception ignore) {
                 }
+                javax.swing.SwingUtilities.invokeLater(() -> {
+                    try {
+                        if (selected == Controllers.SettingsControllers.TAB_PRODUCTS) {
+                            productController.refreshTable();
+                        } else if (selected == Controllers.SettingsControllers.TAB_PURCHASES) {
+                            purchasesController.loadSuppliers();
+                        } else if (selected == Controllers.SettingsControllers.TAB_CUSTOMERS) {
+                            customerController.refreshTable();
+                        } else if (selected == Controllers.SettingsControllers.TAB_EMPLOYEES && setting.isAdmin()) {
+                            employeeController.listAllEmployees();
+                        } else if (selected == Controllers.SettingsControllers.TAB_SUPPLIERS) {
+                            supplierController.listAllSuppliers();
+                        } else if (selected == Controllers.SettingsControllers.TAB_CATEGORIES) {
+                            categoryController.listAllCategories();
+                        } else if (selected == Controllers.SettingsControllers.TAB_REPORTS) {
+                            reportsController.loadSales();
+                            reportsController.loadPurchases();
+                            reportsController.loadEmployeeSalaries();
+                        } else if (selected == Controllers.SettingsControllers.TAB_KARDEX) {
+                            kardexController.cargarTablaKardex();
+                        }
+                    } catch (Exception ex) {
+                        System.err.println("Aviso en actualización de pestaña: " + ex.getMessage());
+                    }
+                });
             });
         });
 
         // ==============================================================
-        // CARGA AUTOMATIZADA EN SEGUNDO PLANO (LAZY & ASYNC PIPELINE)
-        // La ventana se abre de inmediato (0 ms) sin esperar consultas
+        // CARGA INICIAL EN SEGUNDO PLANO + ACTUALIZACIÓN SEGURA EN EDT
+        // La ventana se abre de inmediato (0 ms) sin bloquear la interfaz
         // ==============================================================
-        java.util.concurrent.Executors.newSingleThreadExecutor().submit(() -> {
+        tabRefreshExecutor.submit(() -> {
             try {
-                // 1. Cargar con máxima prioridad lo que el usuario está viendo según su rol:
-                if (setting.isJefeCompras()) {
-                    purchasesController.loadSuppliers();
-                } else if (setting.isAlmacenista()) {
-                    kardexController.cargarTablaKardex();
-                } else if (setting.isVendedor()) {
-                    // Ventas está listo de inmediato
-                } else {
-                    // Administrador: ver productos y combo de categorías de inmediato
-                    productController.loadCategories();
-                    productController.refreshTable();
-                }
-
-                // 2. Cargar en cola silenciosa el resto de módulos para que ya estén listos cuando cambie de pestaña
-                categoryController.listAllCategories();
-                if (setting.isAdmin()) {
-                    employeeController.listAllEmployees();
-                    supplierController.listAllSuppliers();
-                }
-                customerController.refreshTable();
-                if (!setting.isJefeCompras()) {
-                    purchasesController.loadSuppliers();
-                }
-                if (!setting.isAlmacenista()) {
-                    kardexController.cargarTablaKardex();
-                }
-            } catch (Exception ex) {
-                System.err.println("Aviso en carga en segundo plano: " + ex.getMessage());
+                // Precalentar conexión (maneja el failover Nube -> Local sin congelar la UI)
+                new Models.ConnectionMySQL().getConnection();
+            } catch (Exception ignore) {
             }
+
+            // 1. Cargar con máxima prioridad lo que el usuario está viendo según su rol:
+            javax.swing.SwingUtilities.invokeLater(() -> {
+                try {
+                    if (setting.isJefeCompras()) {
+                        purchasesController.loadSuppliers();
+                    } else if (setting.isAlmacenista()) {
+                        kardexController.cargarTablaKardex();
+                    } else if (!setting.isVendedor()) {
+                        productController.loadCategories();
+                        productController.refreshTable();
+                    }
+                } catch (Exception ex) {
+                    System.err.println("Aviso en carga inicial prioritaria: " + ex.getMessage());
+                }
+            });
+
+            // 2. Precargar el resto de módulos de forma segura en el EDT
+            javax.swing.SwingUtilities.invokeLater(() -> {
+                try {
+                    categoryController.listAllCategories();
+                    if (setting.isAdmin()) {
+                        employeeController.listAllEmployees();
+                        supplierController.listAllSuppliers();
+                    }
+                    customerController.refreshTable();
+                    if (!setting.isJefeCompras()) {
+                        purchasesController.loadSuppliers();
+                    }
+                    if (!setting.isAlmacenista()) {
+                        kardexController.cargarTablaKardex();
+                    }
+                } catch (Exception ex) {
+                    System.err.println("Aviso en precarga de módulos: " + ex.getMessage());
+                }
+            });
         });
 
         // =============================================
