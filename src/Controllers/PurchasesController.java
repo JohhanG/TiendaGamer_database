@@ -231,6 +231,13 @@ public class PurchasesController implements ActionListener, MouseListener, KeyLi
     }
 
     public void insertPurchase() {
+        if (loggedEmployee != null && loggedEmployee.getRol() != null) {
+            String r = loggedEmployee.getRol().toLowerCase().trim();
+            if (r.contains("almacen") || r.contains("bodeg") || r.contains("vendedor") || r.contains("cajero")) {
+                JOptionPane.showMessageDialog(views, "Acceso Denegado:\nSu rol no tiene privilegios para registrar compras a proveedores.", "Permiso Denegado", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+        }
 
         if (supplierList == null || supplierList.isEmpty()) {
             JOptionPane.showMessageDialog(views, "No hay proveedores registrados. Registra uno antes de comprar.");

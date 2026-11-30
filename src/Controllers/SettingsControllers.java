@@ -80,9 +80,10 @@ public class SettingsControllers {
         views.jTabbedPane1.setSelectedIndex(initialTab);
         setActive(initialPanel, initialLabel);
 
-        // 3. Bloqueos de acciones para usuarios no administradores (modo solo lectura para catálogo)
+        // 3. Bloqueos de acciones para usuarios no administradores (modo solo lectura para catálogo y categorías)
         if (!isAdmin()) {
             lockProductButtons();
+            lockCategoryButtons();
             lockSalaryButtons();
         }
 
@@ -140,10 +141,9 @@ public class SettingsControllers {
         }
 
         if (isAlmacenista()) {
-            // Almacenista / Bodega: Kardex, Ajuste Físico, Productos (Catálogo), Compras (Recepción), Categorías, Perfil
+            // Almacenista / Bodega: Kardex, Ajuste Físico, Productos (Catálogo), Categorías, Perfil
             return tabIndex == TAB_KARDEX
                 || tabIndex == TAB_PRODUCTS
-                || tabIndex == TAB_PURCHASES
                 || tabIndex == TAB_CATEGORIES
                 || tabIndex == TAB_SETTINGS;
         }
@@ -388,6 +388,21 @@ public class SettingsControllers {
         if (views.btn_activate_product != null) {
             views.btn_activate_product.setEnabled(false);
             views.btn_activate_product.setToolTipText("Solo Administrador (Catálogo en solo lectura)");
+        }
+    }
+
+    private void lockCategoryButtons() {
+        if (views.btn_register_category != null) {
+            views.btn_register_category.setEnabled(false);
+            views.btn_register_category.setToolTipText("Solo Administrador (Categorías en solo lectura)");
+        }
+        if (views.btn_update_category != null) {
+            views.btn_update_category.setEnabled(false);
+            views.btn_update_category.setToolTipText("Solo Administrador (Categorías en solo lectura)");
+        }
+        if (views.btn_delete_category != null) {
+            views.btn_delete_category.setEnabled(false);
+            views.btn_delete_category.setToolTipText("Solo Administrador (Categorías en solo lectura)");
         }
     }
 

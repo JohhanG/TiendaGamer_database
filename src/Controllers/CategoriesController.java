@@ -50,6 +50,10 @@ public class CategoriesController implements ActionListener, KeyListener, MouseL
     // REGISTRAR
     // =====================================
     private void registerCategory() {
+        if (rol_user != null && !rol_user.isEmpty() && !rol_user.toLowerCase().contains("admin")) {
+            JOptionPane.showMessageDialog(null, "Acceso Denegado:\nSolo el Administrador tiene permisos para registrar categorías.", "Permiso Denegado", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
 
         String name = views.txt_category_name.getText().trim();
 
@@ -73,6 +77,10 @@ public class CategoriesController implements ActionListener, KeyListener, MouseL
     // MODIFICAR
     // =====================================
     private void updateCategory() {
+        if (rol_user != null && !rol_user.isEmpty() && !rol_user.toLowerCase().contains("admin")) {
+            JOptionPane.showMessageDialog(null, "Acceso Denegado:\nSolo el Administrador tiene permisos para modificar categorías.", "Permiso Denegado", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
 
         if (views.txt_category_id.getText().trim().isEmpty()) {
             JOptionPane.showMessageDialog(null, "Selecciona una categoría");
@@ -95,6 +103,10 @@ public class CategoriesController implements ActionListener, KeyListener, MouseL
     // ELIMINAR
     // =====================================
     private void deleteCategory() {
+        if (rol_user != null && !rol_user.isEmpty() && !rol_user.toLowerCase().contains("admin")) {
+            JOptionPane.showMessageDialog(null, "Acceso Denegado:\nSolo el Administrador tiene permisos para eliminar categorías.", "Permiso Denegado", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
 
         if (views.txt_category_id.getText().trim().isEmpty()) {
             JOptionPane.showMessageDialog(null, "Selecciona una categoría");
