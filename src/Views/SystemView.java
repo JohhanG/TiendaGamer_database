@@ -49,6 +49,7 @@ public class SystemView extends javax.swing.JFrame {
         // hacer clic en una columna nueva.
         replaceModelWithSafeVersion(sales_table, "Estado");
         replaceModelWithSafeVersion(purchases_table, "Estado");
+        replaceModelWithSafeVersion(employees_table, "Sueldo");
         disableTableColumnReordering();
         setupModernTablesStyle();
 
@@ -1441,7 +1442,7 @@ public class SystemView extends javax.swing.JFrame {
         jLabel30.setText("Correo:");
 
         jLabel31.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
-        jLabel31.setText("Password:");
+        jLabel31.setText("Sueldo:");
 
         txt_employee_id.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
 
@@ -1592,11 +1593,11 @@ public class SystemView extends javax.swing.JFrame {
 
             },
             new String [] {
-                "Identificacion", "Nombre", "Usuario", "Direccion", "Telefono", "Correo", "Rol"
+                "Identificacion", "Nombre", "Usuario", "Direccion", "Telefono", "Correo", "Rol", "Sueldo"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, true, true
+                false, false, false, false, false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -2582,6 +2583,7 @@ public class SystemView extends javax.swing.JFrame {
         jPanel7.add(jLabel30, new org.netbeans.lib.awtextra.AbsoluteConstraints(304, 115, 82, 30));
         jPanel7.add(txt_employee_email, new org.netbeans.lib.awtextra.AbsoluteConstraints(388, 115, 164, 30));
 
+        jLabel31.setText("Sueldo:");
         jPanel7.add(jLabel31, new org.netbeans.lib.awtextra.AbsoluteConstraints(304, 160, 82, 30));
         jPanel7.add(txt_employee_salary, new org.netbeans.lib.awtextra.AbsoluteConstraints(388, 160, 164, 30));
 
