@@ -52,7 +52,27 @@ public class EmployeesController implements ActionListener, MouseListener, KeyLi
 
         if (emptyFields()) {
             JOptionPane.showMessageDialog(null,
-                    "Todos los campos son obligatorios");
+                    "Todos los campos son obligatorios (incluyendo la Identificación)");
+            return;
+        }
+
+        int empId;
+        try {
+            empId = Integer.parseInt(views.txt_employee_id.getText().trim());
+            if (empId <= 0) {
+                JOptionPane.showMessageDialog(null,
+                        "La identificación debe ser un número entero mayor a 0",
+                        "Identificación Inválida",
+                        JOptionPane.WARNING_MESSAGE);
+                views.txt_employee_id.requestFocus();
+                return;
+            }
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(null,
+                    "La identificación debe ser un número entero válido",
+                    "Identificación Inválida",
+                    JOptionPane.WARNING_MESSAGE);
+            views.txt_employee_id.requestFocus();
             return;
         }
 
@@ -70,6 +90,7 @@ public class EmployeesController implements ActionListener, MouseListener, KeyLi
             }
         } catch (NumberFormatException ignored) {}
 
+        employee.setId(empId);
         employee.setFull_name(views.txt_employee_fullname.getText().trim());
         employee.setUsername(views.txt_employee_username.getText().trim());
         employee.setAddress(views.txt_employee_address.getText().trim());
@@ -300,7 +321,8 @@ public class EmployeesController implements ActionListener, MouseListener, KeyLi
     // HELPERS
     // =====================================
     private boolean emptyFields() {
-        return views.txt_employee_fullname.getText().trim().isEmpty()
+        return views.txt_employee_id.getText().trim().isEmpty()
+                || views.txt_employee_fullname.getText().trim().isEmpty()
                 || views.txt_employee_username.getText().trim().isEmpty()
                 || views.txt_employee_address.getText().trim().isEmpty()
                 || views.txt_employee_telephone.getText().trim().isEmpty()
