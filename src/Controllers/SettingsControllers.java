@@ -216,6 +216,16 @@ public class SettingsControllers {
         }
     }
 
+    private AbstractBorder emptyNavBorder() {
+        return new AbstractBorder() {
+            @Override public Insets getBorderInsets(Component c) { return new Insets(0, 16, 0, 10); }
+            @Override public Insets getBorderInsets(Component c, Insets insets) {
+                insets.set(0, 16, 0, 10);
+                return insets;
+            }
+        };
+    }
+
     private AbstractBorder activeBorder() {
         return new AbstractBorder() {
             @Override
@@ -234,8 +244,11 @@ public class SettingsControllers {
                 g2.dispose();
             }
 
-            @Override public Insets getBorderInsets(Component c) { return new Insets(0, 0, 0, 0); }
-            @Override public Insets getBorderInsets(Component c, Insets insets) { insets.set(0, 0, 0, 0); return insets; }
+            @Override public Insets getBorderInsets(Component c) { return new Insets(0, 16, 0, 10); }
+            @Override public Insets getBorderInsets(Component c, Insets insets) {
+                insets.set(0, 16, 0, 10);
+                return insets;
+            }
         };
     }
 
@@ -254,8 +267,11 @@ public class SettingsControllers {
                 g2.dispose();
             }
 
-            @Override public Insets getBorderInsets(Component c) { return new Insets(0, 0, 0, 0); }
-            @Override public Insets getBorderInsets(Component c, Insets insets) { insets.set(0, 0, 0, 0); return insets; }
+            @Override public Insets getBorderInsets(Component c) { return new Insets(0, 16, 0, 10); }
+            @Override public Insets getBorderInsets(Component c, Insets insets) {
+                insets.set(0, 16, 0, 10);
+                return insets;
+            }
         };
     }
 
@@ -263,13 +279,16 @@ public class SettingsControllers {
         if (panel == null || label == null) return;
         boolean allowed = isTabAllowed(tabIndex);
 
+        panel.setBorder(emptyNavBorder());
+
         if (!allowed) {
             lockItem(panel, label);
         }
 
         MouseAdapter adapter = new MouseAdapter() {
             @Override
-            public void mouseClicked(MouseEvent e) {
+            public void mousePressed(MouseEvent e) {
+                if (!javax.swing.SwingUtilities.isLeftMouseButton(e)) return;
                 if (!isTabAllowed(tabIndex)) {
                     showAccessDenied();
                     return;
@@ -296,7 +315,7 @@ public class SettingsControllers {
                 java.awt.Point p = javax.swing.SwingUtilities.convertPoint((Component) e.getSource(), e.getPoint(), panel);
                 if (!panel.contains(p)) {
                     if (panel != activePanel) {
-                        panel.setBorder(null);
+                        panel.setBorder(emptyNavBorder());
                         label.setForeground(TEXT_NORMAL);
                         panel.repaint();
                     }
@@ -312,7 +331,7 @@ public class SettingsControllers {
         if (panel == null && label == null) return;
 
         if (activePanel != null) {
-            activePanel.setBorder(null);
+            activePanel.setBorder(emptyNavBorder());
             activePanel.repaint();
         }
         if (activeLabel != null) {
