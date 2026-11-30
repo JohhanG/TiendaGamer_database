@@ -20,7 +20,10 @@ public class SystemView extends javax.swing.JFrame {
      */
     public SystemView(Models.Employees loggedEmployee) {
         this.loggedEmployee = loggedEmployee;
+        txt_employee_salary = new javax.swing.JTextField();
+        txt_employee_salary.setFont(new java.awt.Font("Tahoma", 1, 12));
         initComponents();
+        setupReportsModule();
         setupKardexModule();
         setupProductPhotoPanel();
         setupModernButtonsAndLayouts();
@@ -473,10 +476,6 @@ public class SystemView extends javax.swing.JFrame {
         txt_employee_email = new javax.swing.JTextField();
         txt_employee_password = new javax.swing.JPasswordField();
         txt_employee_salary = new javax.swing.JTextField();
-        table_employee_salaries = new javax.swing.JTable();
-        btn_edit_salary = new javax.swing.JButton();
-        lbl_total_salaries = new javax.swing.JLabel();
-        lbl_count_salaries = new javax.swing.JLabel();
         btn_register_employee = new javax.swing.JButton();
         btn_update_employee = new javax.swing.JButton();
         btn_delete_employee = new javax.swing.JButton();
@@ -1442,9 +1441,7 @@ public class SystemView extends javax.swing.JFrame {
         jLabel30.setText("Correo:");
 
         jLabel31.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
-        jLabel31.setText("Sueldo ($):");
-
-        txt_employee_salary.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
+        jLabel31.setText("Password:");
 
         txt_employee_id.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
 
@@ -1458,12 +1455,7 @@ public class SystemView extends javax.swing.JFrame {
         });
 
         cmb_rol.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
-        cmb_rol.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] {
-            "Administrador",
-            "Jefe de Compras",
-            "Almacenista",
-            "Vendedor"
-        }));
+        cmb_rol.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Administrador", "Jefe de Compras", "Almacenista", "Vendedor" }));
         cmb_rol.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 cmb_rolActionPerformed(evt);
@@ -1549,7 +1541,7 @@ public class SystemView extends javax.swing.JFrame {
                                 .addGap(4, 4, 4)
                                 .addComponent(btn_delete_employee, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                     .addGroup(jPanel7Layout.createSequentialGroup()
-                        .addComponent(txt_employee_salary, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(txt_employee_password, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(btn_cancel_employee, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(66, 66, 66))
@@ -1583,7 +1575,7 @@ public class SystemView extends javax.swing.JFrame {
                     .addComponent(jLabel27)
                     .addComponent(jLabel31)
                     .addComponent(cmb_rol, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txt_employee_salary, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txt_employee_password, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btn_cancel_employee))
                 .addContainerGap(27, Short.MAX_VALUE))
         );
@@ -1600,11 +1592,11 @@ public class SystemView extends javax.swing.JFrame {
 
             },
             new String [] {
-                "Identificacion", "Nombre", "Usuario", "Direccion", "Telefono", "Correo", "Rol", "Sueldo"
+                "Identificacion", "Nombre", "Usuario", "Direccion", "Telefono", "Correo", "Rol"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false, false, false
+                false, false, false, false, false, true, true
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -1926,108 +1918,55 @@ public class SystemView extends javax.swing.JFrame {
         jTabbedPane1.addTab("Categorias", jPanel11);
 
         jPanel13.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel13.setLayout(new java.awt.BorderLayout());
+        jPanel13.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        subTabReports = new javax.swing.JTabbedPane();
-        subTabReports.setFont(new java.awt.Font("Tahoma", 1, 13));
+        jLabel44.setFont(new java.awt.Font("Tahoma", 1, 24)); // NOI18N
+        jLabel44.setText("Compras Realizadas");
+        jPanel13.add(jLabel44, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 250, -1, -1));
 
-        // Subpanel 1: Ventas Realizadas
-        panelVentas = new javax.swing.JPanel(new java.awt.BorderLayout(0, 10));
-        panelVentas.setBackground(java.awt.Color.WHITE);
-        panelVentas.setBorder(javax.swing.BorderFactory.createEmptyBorder(15, 20, 15, 20));
-        javax.swing.JLabel lblTitleVentas = new javax.swing.JLabel("Ventas Realizadas  (Doble clic para procesar devolución)");
-        lblTitleVentas.setFont(new java.awt.Font("Tahoma", 1, 16));
-        panelVentas.add(lblTitleVentas, java.awt.BorderLayout.NORTH);
-        table_all_sales.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {},
-            new String [] { "Factura Venta", "Cliente", "Empleado", "Total", "Fecha de Venta", "Estado" }
-        ) {
-            boolean[] canEdit = new boolean [] { false, false, false, false, false, false };
-            public boolean isCellEditable(int rowIndex, int columnIndex) { return canEdit [columnIndex]; }
-        });
-        jScrollPane9.setViewportView(table_all_sales);
-        panelVentas.add(jScrollPane9, java.awt.BorderLayout.CENTER);
-        subTabReports.addTab("Ventas Realizadas", panelVentas);
-
-        // Subpanel 2: Compras Realizadas
-        panelCompras = new javax.swing.JPanel(new java.awt.BorderLayout(0, 10));
-        panelCompras.setBackground(java.awt.Color.WHITE);
-        panelCompras.setBorder(javax.swing.BorderFactory.createEmptyBorder(15, 20, 15, 20));
-        javax.swing.JLabel lblTitleCompras = new javax.swing.JLabel("Compras Realizadas  (Doble clic para procesar devolución)");
-        lblTitleCompras.setFont(new java.awt.Font("Tahoma", 1, 16));
-        panelCompras.add(lblTitleCompras, java.awt.BorderLayout.NORTH);
         table_all_purchases.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {},
-            new String [] { "Factura", "Proveedor", "Total de Compra", "Fecha de Compra", "Estado" }
+            new Object [][] {
+
+            },
+            new String [] {
+                "Factura", "Compra", "Total de Compra", "Fecha de Compra"
+            }
         ) {
-            boolean[] canEdit = new boolean [] { false, false, false, false, false };
-            public boolean isCellEditable(int rowIndex, int columnIndex) { return canEdit [columnIndex]; }
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
         });
         jScrollPane8.setViewportView(table_all_purchases);
-        panelCompras.add(jScrollPane8, java.awt.BorderLayout.CENTER);
-        subTabReports.addTab("Compras Realizadas", panelCompras);
 
-        // Subpanel 3: Sueldos de Empleados
-        panelSueldos = new javax.swing.JPanel(new java.awt.BorderLayout(0, 15));
-        panelSueldos.setBackground(java.awt.Color.WHITE);
-        panelSueldos.setBorder(javax.swing.BorderFactory.createEmptyBorder(15, 20, 15, 20));
+        jPanel13.add(jScrollPane8, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 300, 920, 170));
 
-        // Tarjetas de resumen superior
-        javax.swing.JPanel cardSummary = new javax.swing.JPanel(new java.awt.BorderLayout(20, 0));
-        cardSummary.setBackground(new java.awt.Color(245, 247, 250));
-        cardSummary.setBorder(javax.swing.BorderFactory.createCompoundBorder(
-                javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 224, 230), 1, true),
-                javax.swing.BorderFactory.createEmptyBorder(12, 20, 12, 20)
-        ));
+        jLabel62.setFont(new java.awt.Font("Tahoma", 1, 24)); // NOI18N
+        jLabel62.setText("Ventas Realizadas");
+        jPanel13.add(jLabel62, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 20, -1, -1));
 
-        javax.swing.JPanel statsPanel = new javax.swing.JPanel(new java.awt.GridLayout(1, 2, 20, 0));
-        statsPanel.setOpaque(false);
+        table_all_sales.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
 
-        javax.swing.JPanel cardLeft = new javax.swing.JPanel(new java.awt.BorderLayout(0, 4));
-        cardLeft.setOpaque(false);
-        javax.swing.JLabel lblCard1Title = new javax.swing.JLabel("TOTAL NÓMINA A PAGAR (SUELDOS):");
-        lblCard1Title.setFont(new java.awt.Font("Tahoma", 1, 12));
-        lblCard1Title.setForeground(new java.awt.Color(100, 110, 120));
-        lbl_total_salaries = new javax.swing.JLabel("$ 0.00");
-        lbl_total_salaries.setFont(new java.awt.Font("Tahoma", 1, 20));
-        lbl_total_salaries.setForeground(new java.awt.Color(40, 167, 69));
-        cardLeft.add(lblCard1Title, java.awt.BorderLayout.NORTH);
-        cardLeft.add(lbl_total_salaries, java.awt.BorderLayout.CENTER);
+            },
+            new String [] {
+                "Factura Venta", "Cliente", "Empleado", "Total", "Fecha de Venta"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false
+            };
 
-        javax.swing.JPanel cardRight = new javax.swing.JPanel(new java.awt.BorderLayout(0, 4));
-        cardRight.setOpaque(false);
-        javax.swing.JLabel lblCard2Title = new javax.swing.JLabel("TOTAL EMPLEADOS REGISTRADOS:");
-        lblCard2Title.setFont(new java.awt.Font("Tahoma", 1, 12));
-        lblCard2Title.setForeground(new java.awt.Color(100, 110, 120));
-        lbl_count_salaries = new javax.swing.JLabel("0 Empleados");
-        lbl_count_salaries.setFont(new java.awt.Font("Tahoma", 1, 20));
-        lbl_count_salaries.setForeground(new java.awt.Color(70, 80, 95));
-        cardRight.add(lblCard2Title, java.awt.BorderLayout.NORTH);
-        cardRight.add(lbl_count_salaries, java.awt.BorderLayout.CENTER);
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        jScrollPane9.setViewportView(table_all_sales);
 
-        statsPanel.add(cardLeft);
-        statsPanel.add(cardRight);
-        cardSummary.add(statsPanel, java.awt.BorderLayout.CENTER);
-
-        btn_edit_salary = new javax.swing.JButton("Modificar Sueldo");
-        btn_edit_salary.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 13));
-        btn_edit_salary.setBackground(new java.awt.Color(79, 70, 229));
-        btn_edit_salary.setForeground(java.awt.Color.WHITE);
-        btn_edit_salary.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        btn_edit_salary.setFocusPainted(false);
-        cardSummary.add(btn_edit_salary, java.awt.BorderLayout.EAST);
-
-        // Tabla de sueldos
-        table_employee_salaries = new javax.swing.JTable();
-        table_employee_salaries.setFont(new java.awt.Font("Tahoma", 0, 13));
-        table_employee_salaries.setRowHeight(26);
-        javax.swing.JScrollPane scrollSalaries = new javax.swing.JScrollPane(table_employee_salaries);
-
-        panelSueldos.add(cardSummary, java.awt.BorderLayout.NORTH);
-        panelSueldos.add(scrollSalaries, java.awt.BorderLayout.CENTER);
-        subTabReports.addTab("Sueldos y Nómina de Empleados", panelSueldos);
-
-        jPanel13.add(subTabReports, java.awt.BorderLayout.CENTER);
+        jPanel13.add(jScrollPane9, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 70, 920, 160));
 
         jTabbedPane1.addTab("Reportes", jPanel13);
 
@@ -2948,6 +2887,120 @@ public class SystemView extends javax.swing.JFrame {
     }
 
     /**
+     * Construye dinámicamente las subpestañas del módulo de Reportes:
+     * 1. Ventas Realizadas (con tabla y gestión de devoluciones)
+     * 2. Compras Realizadas (con tabla y gestión de devoluciones a proveedores)
+     * 3. Sueldos y Nómina de Empleados (tarjetas KPI de nómina, tabla y botón de modificar sueldo)
+     */
+    private void setupReportsModule() {
+        jPanel13.removeAll();
+        jPanel13.setLayout(new java.awt.BorderLayout());
+
+        subTabReports = new javax.swing.JTabbedPane();
+        subTabReports.setFont(new java.awt.Font("Tahoma", 1, 13));
+
+        // Subpanel 1: Ventas Realizadas
+        panelVentas = new javax.swing.JPanel(new java.awt.BorderLayout(0, 10));
+        panelVentas.setBackground(java.awt.Color.WHITE);
+        panelVentas.setBorder(javax.swing.BorderFactory.createEmptyBorder(15, 20, 15, 20));
+        javax.swing.JLabel lblTitleVentas = new javax.swing.JLabel("Ventas Realizadas  (Doble clic para procesar devolución)");
+        lblTitleVentas.setFont(new java.awt.Font("Tahoma", 1, 16));
+        panelVentas.add(lblTitleVentas, java.awt.BorderLayout.NORTH);
+        table_all_sales.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {},
+            new String [] { "Factura Venta", "Cliente", "Empleado", "Total", "Fecha de Venta", "Estado" }
+        ) {
+            boolean[] canEdit = new boolean [] { false, false, false, false, false, false };
+            public boolean isCellEditable(int rowIndex, int columnIndex) { return canEdit [columnIndex]; }
+        });
+        jScrollPane9.setViewportView(table_all_sales);
+        panelVentas.add(jScrollPane9, java.awt.BorderLayout.CENTER);
+        subTabReports.addTab("Ventas Realizadas", panelVentas);
+
+        // Subpanel 2: Compras Realizadas
+        panelCompras = new javax.swing.JPanel(new java.awt.BorderLayout(0, 10));
+        panelCompras.setBackground(java.awt.Color.WHITE);
+        panelCompras.setBorder(javax.swing.BorderFactory.createEmptyBorder(15, 20, 15, 20));
+        javax.swing.JLabel lblTitleCompras = new javax.swing.JLabel("Compras Realizadas  (Doble clic para procesar devolución)");
+        lblTitleCompras.setFont(new java.awt.Font("Tahoma", 1, 16));
+        panelCompras.add(lblTitleCompras, java.awt.BorderLayout.NORTH);
+        table_all_purchases.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {},
+            new String [] { "Factura", "Proveedor", "Total de Compra", "Fecha de Compra", "Estado" }
+        ) {
+            boolean[] canEdit = new boolean [] { false, false, false, false, false };
+            public boolean isCellEditable(int rowIndex, int columnIndex) { return canEdit [columnIndex]; }
+        });
+        jScrollPane8.setViewportView(table_all_purchases);
+        panelCompras.add(jScrollPane8, java.awt.BorderLayout.CENTER);
+        subTabReports.addTab("Compras Realizadas", panelCompras);
+
+        // Subpanel 3: Sueldos de Empleados
+        panelSueldos = new javax.swing.JPanel(new java.awt.BorderLayout(0, 15));
+        panelSueldos.setBackground(java.awt.Color.WHITE);
+        panelSueldos.setBorder(javax.swing.BorderFactory.createEmptyBorder(15, 20, 15, 20));
+
+        // Tarjetas de resumen superior
+        javax.swing.JPanel cardSummary = new javax.swing.JPanel(new java.awt.BorderLayout(20, 0));
+        cardSummary.setBackground(new java.awt.Color(245, 247, 250));
+        cardSummary.setBorder(javax.swing.BorderFactory.createCompoundBorder(
+                javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 224, 230), 1, true),
+                javax.swing.BorderFactory.createEmptyBorder(12, 20, 12, 20)
+        ));
+
+        javax.swing.JPanel statsPanel = new javax.swing.JPanel(new java.awt.GridLayout(1, 2, 20, 0));
+        statsPanel.setOpaque(false);
+
+        javax.swing.JPanel cardLeft = new javax.swing.JPanel(new java.awt.BorderLayout(0, 4));
+        cardLeft.setOpaque(false);
+        javax.swing.JLabel lblCard1Title = new javax.swing.JLabel("TOTAL NÓMINA A PAGAR (SUELDOS):");
+        lblCard1Title.setFont(new java.awt.Font("Tahoma", 1, 12));
+        lblCard1Title.setForeground(new java.awt.Color(100, 110, 120));
+        lbl_total_salaries = new javax.swing.JLabel("$ 0.00");
+        lbl_total_salaries.setFont(new java.awt.Font("Tahoma", 1, 20));
+        lbl_total_salaries.setForeground(new java.awt.Color(40, 167, 69));
+        cardLeft.add(lblCard1Title, java.awt.BorderLayout.NORTH);
+        cardLeft.add(lbl_total_salaries, java.awt.BorderLayout.CENTER);
+
+        javax.swing.JPanel cardRight = new javax.swing.JPanel(new java.awt.BorderLayout(0, 4));
+        cardRight.setOpaque(false);
+        javax.swing.JLabel lblCard2Title = new javax.swing.JLabel("TOTAL EMPLEADOS REGISTRADOS:");
+        lblCard2Title.setFont(new java.awt.Font("Tahoma", 1, 12));
+        lblCard2Title.setForeground(new java.awt.Color(100, 110, 120));
+        lbl_count_salaries = new javax.swing.JLabel("0 Empleados");
+        lbl_count_salaries.setFont(new java.awt.Font("Tahoma", 1, 20));
+        lbl_count_salaries.setForeground(new java.awt.Color(70, 80, 95));
+        cardRight.add(lblCard2Title, java.awt.BorderLayout.NORTH);
+        cardRight.add(lbl_count_salaries, java.awt.BorderLayout.CENTER);
+
+        statsPanel.add(cardLeft);
+        statsPanel.add(cardRight);
+        cardSummary.add(statsPanel, java.awt.BorderLayout.CENTER);
+
+        btn_edit_salary = new javax.swing.JButton("Modificar Sueldo");
+        btn_edit_salary.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 13));
+        btn_edit_salary.setBackground(new java.awt.Color(79, 70, 229));
+        btn_edit_salary.setForeground(java.awt.Color.WHITE);
+        btn_edit_salary.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btn_edit_salary.setFocusPainted(false);
+        cardSummary.add(btn_edit_salary, java.awt.BorderLayout.EAST);
+
+        // Tabla de sueldos
+        table_employee_salaries = new javax.swing.JTable();
+        table_employee_salaries.setFont(new java.awt.Font("Tahoma", 0, 13));
+        table_employee_salaries.setRowHeight(26);
+        javax.swing.JScrollPane scrollSalaries = new javax.swing.JScrollPane(table_employee_salaries);
+
+        panelSueldos.add(cardSummary, java.awt.BorderLayout.NORTH);
+        panelSueldos.add(scrollSalaries, java.awt.BorderLayout.CENTER);
+        subTabReports.addTab("Sueldos y Nómina de Empleados", panelSueldos);
+
+        jPanel13.add(subTabReports, java.awt.BorderLayout.CENTER);
+        jPanel13.revalidate();
+        jPanel13.repaint();
+    }
+
+    /**
      * Construye dinámicamente el módulo visual de Kardex y control de inventarios.
      * Incluye tarjetas KPI, barra de filtrado y búsqueda, tabla detallada de auditoría
      * y el botón para registrar ajustes físicos por diferencias en bodega.
@@ -3452,10 +3505,6 @@ public class SystemView extends javax.swing.JFrame {
     public javax.swing.JButton btn_register_category;
     public javax.swing.JButton btn_register_customer;
     public javax.swing.JButton btn_register_employee;
-        public javax.swing.JLabel lbl_product_photo;
-    public javax.swing.JButton btn_upload_product_photo;
-    public javax.swing.JButton btn_remove_product_photo;
-    public javax.swing.JPanel pnl_product_photo;
     public javax.swing.JButton btn_register_product;
     public javax.swing.JButton btn_register_supplier;
     public javax.swing.JButton btn_remove_purchase;
@@ -3606,28 +3655,6 @@ public class SystemView extends javax.swing.JFrame {
     public javax.swing.JPasswordField txt_employee_password;
     public javax.swing.JTextField txt_employee_telephone;
     public javax.swing.JTextField txt_employee_username;
-    public javax.swing.JTextField txt_employee_salary;
-    public javax.swing.JTable table_employee_salaries;
-    public javax.swing.JButton btn_edit_salary;
-    public javax.swing.JLabel lbl_total_salaries;
-    public javax.swing.JLabel lbl_count_salaries;
-    public javax.swing.JTabbedPane subTabReports;
-    public javax.swing.JPanel panelVentas;
-    public javax.swing.JPanel panelCompras;
-    public javax.swing.JPanel panelSueldos;
-    public javax.swing.JPanel jPanelKardex;
-    public javax.swing.JLabel jLabelKardex;
-    public javax.swing.JPanel jPanelKardexTab;
-    public javax.swing.JTable kardex_table;
-    public javax.swing.JTextField txt_search_kardex;
-    public javax.swing.JComboBox<String> cmb_filter_kardex;
-    public javax.swing.JButton btn_ajuste_inventario;
-    public javax.swing.JButton btn_refresh_kardex;
-    public javax.swing.JLabel lbl_kardex_total_mov;
-    public javax.swing.JLabel lbl_kardex_entradas;
-    public javax.swing.JLabel lbl_kardex_salidas;
-    public javax.swing.JLabel lbl_kardex_ajustes;
-    public Controllers.KardexController kardexController;
     public javax.swing.JTextField txt_id_profile;
     public javax.swing.JTextField txt_name_profile;
     public javax.swing.JPasswordField txt_password_modify;
@@ -3667,6 +3694,40 @@ public class SystemView extends javax.swing.JFrame {
     public javax.swing.JTextField txt_supplier_name;
     public javax.swing.JTextField txt_supplier_telephone;
     // End of variables declaration//GEN-END:variables
+
+    // ==============================================================
+    // VARIABLES PERSONALIZADAS DEL SISTEMA (Kardex, Fotos, Nómina, Reportes)
+    // Declaradas fuera del bloque autogenerado por NetBeans GUI Builder
+    // para evitar que se borren al abrir o guardar el diseñador visual.
+    // ==============================================================
+    public javax.swing.JTextField txt_employee_salary;
+    public javax.swing.JTable table_employee_salaries;
+    public javax.swing.JButton btn_edit_salary;
+    public javax.swing.JLabel lbl_total_salaries;
+    public javax.swing.JLabel lbl_count_salaries;
+    public javax.swing.JTabbedPane subTabReports;
+    public javax.swing.JPanel panelVentas;
+    public javax.swing.JPanel panelCompras;
+    public javax.swing.JPanel panelSueldos;
+
+    public javax.swing.JLabel lbl_product_photo;
+    public javax.swing.JButton btn_upload_product_photo;
+    public javax.swing.JButton btn_remove_product_photo;
+    public javax.swing.JPanel pnl_product_photo;
+
+    public javax.swing.JPanel jPanelKardex;
+    public javax.swing.JLabel jLabelKardex;
+    public javax.swing.JPanel jPanelKardexTab;
+    public javax.swing.JTable kardex_table;
+    public javax.swing.JTextField txt_search_kardex;
+    public javax.swing.JComboBox<String> cmb_filter_kardex;
+    public javax.swing.JButton btn_ajuste_inventario;
+    public javax.swing.JButton btn_refresh_kardex;
+    public javax.swing.JLabel lbl_kardex_total_mov;
+    public javax.swing.JLabel lbl_kardex_entradas;
+    public javax.swing.JLabel lbl_kardex_salidas;
+    public javax.swing.JLabel lbl_kardex_ajustes;
+    public Controllers.KardexController kardexController;
 
     public class jLabelSettings {
 
