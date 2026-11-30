@@ -80,10 +80,12 @@ public class SettingsControllers {
         views.jTabbedPane1.setSelectedIndex(initialTab);
         setActive(initialPanel, initialLabel);
 
-        // 3. Bloqueos de acciones para usuarios no administradores (modo solo lectura para catálogo y categorías)
+        // 3. Bloqueos de acciones para usuarios no administradores
         if (!isAdmin()) {
             lockProductButtons();
-            lockCategoryButtons();
+            if (!isAlmacenista()) {
+                lockCategoryButtons();
+            }
             lockSalaryButtons();
         }
 

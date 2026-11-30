@@ -46,12 +46,18 @@ public class CategoriesController implements ActionListener, KeyListener, MouseL
         }
     }
 
+    private boolean isAuthorized() {
+        if (rol_user == null || rol_user.isEmpty()) return true;
+        String r = rol_user.toLowerCase().trim();
+        return r.contains("admin") || r.contains("gerente") || r.contains("almacen") || r.contains("bodeg");
+    }
+
     // =====================================
     // REGISTRAR
     // =====================================
     private void registerCategory() {
-        if (rol_user != null && !rol_user.isEmpty() && !rol_user.toLowerCase().contains("admin")) {
-            JOptionPane.showMessageDialog(null, "Acceso Denegado:\nSolo el Administrador tiene permisos para registrar categorías.", "Permiso Denegado", JOptionPane.WARNING_MESSAGE);
+        if (!isAuthorized()) {
+            JOptionPane.showMessageDialog(null, "Acceso Denegado:\nSu rol no tiene permisos para registrar categorías.", "Permiso Denegado", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
@@ -77,8 +83,8 @@ public class CategoriesController implements ActionListener, KeyListener, MouseL
     // MODIFICAR
     // =====================================
     private void updateCategory() {
-        if (rol_user != null && !rol_user.isEmpty() && !rol_user.toLowerCase().contains("admin")) {
-            JOptionPane.showMessageDialog(null, "Acceso Denegado:\nSolo el Administrador tiene permisos para modificar categorías.", "Permiso Denegado", JOptionPane.WARNING_MESSAGE);
+        if (!isAuthorized()) {
+            JOptionPane.showMessageDialog(null, "Acceso Denegado:\nSu rol no tiene permisos para modificar categorías.", "Permiso Denegado", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
@@ -103,8 +109,8 @@ public class CategoriesController implements ActionListener, KeyListener, MouseL
     // ELIMINAR
     // =====================================
     private void deleteCategory() {
-        if (rol_user != null && !rol_user.isEmpty() && !rol_user.toLowerCase().contains("admin")) {
-            JOptionPane.showMessageDialog(null, "Acceso Denegado:\nSolo el Administrador tiene permisos para eliminar categorías.", "Permiso Denegado", JOptionPane.WARNING_MESSAGE);
+        if (!isAuthorized()) {
+            JOptionPane.showMessageDialog(null, "Acceso Denegado:\nSu rol no tiene permisos para eliminar categorías.", "Permiso Denegado", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
