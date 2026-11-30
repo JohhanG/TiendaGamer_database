@@ -101,8 +101,12 @@ public class EmployeesController implements ActionListener, MouseListener, KeyLi
         employee.setSalary(salary);
 
         if (employeeDao.registerEmployeeQuery(employee)) {
-            JOptionPane.showMessageDialog(null,
-                    "Empleado registrado con éxito");
+            boolean usedDefaultPass = views.txt_employee_password == null
+                    || String.valueOf(views.txt_employee_password.getPassword()).trim().isEmpty();
+            String msg = usedDefaultPass
+                    ? "Empleado registrado con éxito.\nUsuario: " + employee.getUsername() + "\nContraseña inicial: " + rawPassword
+                    : "Empleado registrado con éxito.\nUsuario: " + employee.getUsername();
+            JOptionPane.showMessageDialog(null, msg);
             cleanFields();
             listAllEmployees();
             if (reportsController != null) {
